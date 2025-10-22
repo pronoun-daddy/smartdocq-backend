@@ -36,10 +36,12 @@ app.use(express.json({ limit: '10mb' }));
 app.use(cookieParser());
 
 // CORS for frontend
+
 app.use(cors({
-  origin: config.clientOrigin, // e.g., http://localhost:5173
-  credentials: true
+  origin: '*',
+  credentials: false // credentials (cookies, auth headers) are not allowed with '*'
 }));
+
 
 // Serve uploaded files statically
 app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
